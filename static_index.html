@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Medical Chatbot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div>
+          <p class="eyebrow">Heart Disease Detection</p>
+          <h1>AI Medical Chatbot</h1>
+          <p class="lede">Upload a heart-related medical image and review the prototype prediction, explanation, and recommendations.</p>
+        </div>
+
+        <form id="uploadForm" class="upload-box">
+          <input id="imageInput" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" required>
+          <button type="submit">Analyze Image</button>
+        </form>
+
+        <img id="preview" class="preview" alt="Uploaded medical preview">
+
+        <p class="notice">Educational project only. This app does not provide final medical diagnosis.</p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Prediction Dashboard</p>
+            <h2 id="predictionTitle">Waiting for image</h2>
+          </div>
+          <span id="riskBadge" class="badge muted">No result</span>
+        </div>
+
+        <div class="meter" aria-label="Confidence score">
+          <span id="meterFill"></span>
+        </div>
+        <p id="confidenceText" class="confidence">Confidence: --</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Model Label</dt>
+            <dd id="modelLabel">--</dd>
+          </div>
+          <div>
+            <dt>Explanation</dt>
+            <dd id="explanation">Upload an image to begin.</dd>
+          </div>
+        </dl>
+
+        <div>
+          <h3>Recommendations</h3>
+          <ul id="recommendations">
+            <li>Results will appear after prediction.</li>
+          </ul>
+        </div>
+
+        <a id="reportLink" class="report-link disabled" href="#" download>Download Report</a>
+      </div>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="chat-header">
+        <div>
+          <p class="eyebrow">Chatbot Assistant</p>
+          <h2>Ask a follow-up question</h2>
+        </div>
+      </div>
+
+      <div id="chatLog" class="chat-log">
+        <div class="message bot">Upload an image, then ask about the result, precautions, tests, or when to see a doctor.</div>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" maxlength="1000" placeholder="Example: What does this result mean?" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
