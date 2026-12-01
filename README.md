@@ -44,6 +44,8 @@ This project is based on the two provided PDF documents. It turns the Colab demo
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+# Optional: install Hugging Face / PyTorch dependencies for ViT inference
+# pip install -r requirements-ml.txt
 ```
 
 ## Run
